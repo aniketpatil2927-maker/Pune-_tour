@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Placeholder Images - Pune Tourism</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f1e8;
+        }
+        h1 {
+            color: #8B2635;
+        }
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .placeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .placeholder-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .placeholder-item canvas {
+            width: 100%;
+            display: block;
+        }
+        .placeholder-info {
+            padding: 15px;
+        }
+        .placeholder-info h3 {
+            margin: 0 0 10px 0;
+            color: #2C2C2C;
+        }
+        .placeholder-info p {
+            margin: 5px 0;
+            color: #5A5A5A;
+            font-size: 14px;
+        }
+        .download-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #8B2635;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+        .download-btn:hover {
+            background: #6B1D28;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🖼️ Pune Tourism - Placeholder Image Generator</h1>
+    
+    <div class="instructions">
+        <h2>Instructions</h2>
+        <p>This page generates placeholder images for the Pune Tourism website. These are temporary images to help you visualize the layout.</p>
+        <ol>
+            <li>Click "Download" button under each image</li>
+            <li>Save images to the <code>assets/images/</code> folder</li>
+            <li>Replace with real photos before production deployment</li>
+        </ol>
+    </div>
+
+    <div class="note">
+        <strong>⚠️ Important:</strong> These are placeholder images only. For the best user experience, replace them with high-quality photographs of actual Pune attractions. See <code>assets/images/placeholder-info.txt</code> for recommended sources.
+    </div>
+
+    <div class="placeholder-grid" id="placeholderGrid"></div>
+
+    <script>
+        const placeholders = [
+            { name: 'hero-shaniwar-wada.jpg', width: 1920, height: 1080, text: 'Shaniwar Wada', subtitle: 'Historic Fort' },
+            { name: 'hero-sinhagad-fort.jpg', width: 1920, height: 1080, text: 'Sinhagad Fort', subtitle: 'Mountain Fortress' },
+            { name: 'hero-lonavala.jpg', width: 1920, height: 1080, text: 'Lonavala', subtitle: 'Hill Station' },
+            { name: 'shaniwar-wada.jpg', width: 800, height: 600, text: 'Shaniwar Wada', subtitle: 'Main Entrance' },
+            { name: 'aga-khan-palace.jpg', width: 800, height: 600, text: 'Aga Khan Palace', subtitle: 'Italian Architecture' },
+            { name: 'sinhagad-fort.jpg', width: 800, height: 600, text: 'Sinhagad Fort', subtitle: 'Hilltop View' },
+            { name: 'pataleshwar-caves.jpg', width: 800, height: 600, text: 'Pataleshwar Caves', subtitle: 'Rock-cut Temple' },
+            { name: 'lonavala.jpg', width: 800, height: 600, text: 'Lonavala', subtitle: 'Scenic Beauty' },
+            { name: 'dagdusheth-ganapati.jpg', width: 800, height: 600, text: 'Dagdusheth Ganapati', subtitle: 'Sacred Temple' },
+            { name: 'shaniwar-wada-hero.jpg', width: 1200, height: 800, text: 'Shaniwar Wada', subtitle: 'Wide Angle' },
+            { name: 'shaniwar-wada-1.jpg', width: 800, height: 600, text: 'Shaniwar Wada', subtitle: 'Gallery 1' },
+            { name: 'shaniwar-wada-2.jpg', width: 800, height: 600, text: 'Shaniwar Wada', subtitle: 'Gallery 2' },
+            { name: 'shaniwar-wada-3.jpg', width: 800, height: 600, text: 'Shaniwar Wada', subtitle: 'Gallery 3' },
+            { name: 'shaniwar-wada-4.jpg', width: 800, height: 600, text: 'Shaniwar Wada', subtitle: 'Gallery 4' },
+            { name: 'shaniwar-wada-5.jpg', width: 800, height: 600, text: 'Shaniwar Wada', subtitle: 'Gallery 5' },
+            { name: 'shaniwar-wada-6.jpg', width: 800, height: 600, text: 'Shaniwar Wada', subtitle: 'Gallery 6' },
+            { name: 'dagdusheth-ganapati-thumb.jpg', width: 300, height: 200, text: 'Dagdusheth', subtitle: 'Thumbnail' },
+            { name: 'pataleshwar-caves-thumb.jpg', width: 300, height: 200, text: 'Pataleshwar', subtitle: 'Thumbnail' },
+            { name: 'aga-khan-palace-thumb.jpg', width: 300, height: 200, text: 'Aga Khan', subtitle: 'Thumbnail' },
+            { name: 'avatar-1.jpg', width: 200, height: 200, text: 'SJ', subtitle: 'Traveler' },
+            { name: 'avatar-2.jpg', width: 200, height: 200, text: 'RK', subtitle: 'Traveler' },
+            { name: 'avatar-3.jpg', width: 200, height: 200, text: 'EC', subtitle: 'Traveler' },
+            { name: 'pune-map.jpg', width: 1200, height: 800, text: 'Pune Map', subtitle: 'Attractions' }
+        ];
+
+        function createPlaceholder(config) {
+            const canvas = document.createElement('canvas');
+            canvas.width = config.width;
+            canvas.height = config.height;
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, config.width, config.height);
+            gradient.addColorStop(0, '#8B2635');
+            gradient.addColorStop(1, '#6B1D28');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, config.width, config.height);
+
+            // Pattern overlay
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            for (let i = 0; i < config.width; i += 40) {
+                for (let j = 0; j < config.height; j += 40) {
+                    if ((i + j) % 80 === 0) {
+                        ctx.fillRect(i, j, 20, 20);
+                    }
+                }
+            }
+
+            // Icon (simple fort shape)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            const centerX = config.width / 2;
+            const centerY = config.height / 2 - 40;
+            const size = Math.min(config.width, config.height) * 0.15;
+            
+            // Fort shape
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY - size);
+            ctx.lineTo(centerX + size/2, centerY);
+            ctx.lineTo(centerX + size/2, centerY + size);
+            ctx.lineTo(centerX - size/2, centerY + size);
+            ctx.lineTo(centerX - size/2, centerY);
+            ctx.closePath();
+            ctx.fill();
+
+            // Text
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Main text
+            const mainFontSize = Math.max(config.width / 20, 24);
+            ctx.font = `bold ${mainFontSize}px Arial`;
+            ctx.fillText(config.text, centerX, centerY + size + 50);
+            
+            // Subtitle
+            const subFontSize = Math.max(config.width / 30, 16);
+            ctx.font = `${subFontSize}px Arial`;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fillText(config.subtitle, centerX, centerY + size + 50 + mainFontSize);
+
+            // Dimensions text
+            ctx.font = `${Math.max(config.width / 40, 12)}px Arial`;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            ctx.fillText(`${config.width} × ${config.height}`, centerX, config.height - 20);
+
+            return canvas;
+        }
+
+        function downloadCanvas(canvas, filename) {
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            }, 'image/jpeg', 0.9);
+        }
+
+        // Generate all placeholders
+        const grid = document.getElementById('placeholderGrid');
+        placeholders.forEach(config => {
+            const item = document.createElement('div');
+            item.className = 'placeholder-item';
+            
+            const canvas = createPlaceholder(config);
+            item.appendChild(canvas);
+            
+            const info = document.createElement('div');
+            info.className = 'placeholder-info';
+            info.innerHTML = `
+                <h3>${config.name}</h3>
+                <p>Dimensions: ${config.width} × ${config.height}px</p>
+                <p>Type: ${config.text}</p>
+                <button class="download-btn" onclick="downloadCanvas(this.parentElement.parentElement.querySelector('canvas'), '${config.name}')">
+                    Download ${config.name}
+                </button>
+            `;
+            item.appendChild(info);
+            
+            grid.appendChild(item);
+        });
+
+        // Make downloadCanvas available globally
+        window.downloadCanvas = downloadCanvas;
+    </script>
+</body>
+</html>
+
